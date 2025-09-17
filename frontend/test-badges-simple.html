@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badge Visibility Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f4c3a, #2d8659);
+            min-height: 100vh;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+        }
+        
+        h1 {
+            color: #f59e0b;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .debug-info {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: white;
+            font-family: monospace;
+        }
+        
+        .manual-badge {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px;
+            text-align: center;
+            color: white;
+            display: inline-block;
+            min-width: 150px;
+        }
+        
+        .manual-badge .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .manual-badge .name {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .test-section {
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Badge Visibility Test</h1>
+        
+        <div class="debug-info">
+            <div>Test Status: <span id="testStatus">Starting...</span></div>
+            <div>Badges Found: <span id="badgeCount">0</span></div>
+            <div>Console: <span id="consoleLog">Ready</span></div>
+        </div>
+        
+        <div class="test-section">
+            <h2 style="color: #f59e0b;">Manual Badge Test (Should be visible)</h2>
+            <div class="manual-badge">
+                <span class="icon">🏆</span>
+                <div class="name">Test Badge</div>
+                <div style="font-size: 12px; opacity: 0.8;">85%</div>
+            </div>
+            <div class="manual-badge">
+                <span class="icon">🌱</span>
+                <div class="name">Eco Warrior</div>
+                <div style="font-size: 12px; opacity: 0.8;">23%</div>
+            </div>
+            <div class="manual-badge">
+                <span class="icon">🎭</span>
+                <div class="name">Culture Explorer</div>
+                <div style="font-size: 12px; opacity: 0.8;">62%</div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 style="color: #f59e0b;">Dynamic Badge System</h2>
+            <div class="badges-showcase">
+                <div class="badges-header">
+                    <h4>Available Badges</h4>
+                    <div class="badge-filters">
+                        <button class="filter-btn active" data-category="all">All</button>
+                        <button class="filter-btn" data-category="eco">Eco</button>
+                        <button class="filter-btn" data-category="heritage">Heritage</button>
+                    </div>
+                </div>
+                <div class="badges-grid">
+                    <!-- Badges will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <button onclick="forceTest()" style="background: #f59e0b; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                🔄 Force Reload Badges
+            </button>
+        </div>
+    </div>
+
+    <script src="rewards.js"></script>
+    <script>
+        function updateStatus(message) {
+            document.getElementById('testStatus').textContent = message;
+            console.log('🧪 Test:', message);
+        }
+        
+        function updateConsole(message) {
+            document.getElementById('consoleLog').textContent = message;
+        }
+        
+        function forceTest() {
+            updateStatus('Force testing...');
+            if (typeof renderBadges === 'function') {
+                renderBadges();
+                const badges = document.querySelectorAll('.badge-item');
+                document.getElementById('badgeCount').textContent = badges.length;
+                updateStatus(badges.length > 0 ? 'Badges loaded!' : 'No badges found');
+            } else {
+                updateStatus('renderBadges function not found');
+            }
+        }
+        
+        // Test on load
+        window.addEventListener('load', function() {
+            updateStatus('Testing badge system...');
+            setTimeout(() => {
+                const badges = document.querySelectorAll('.badge-item');
+                document.getElementById('badgeCount').textContent = badges.length;
+                
+                if (badges.length > 0) {
+                    updateStatus('✅ Badges working!');
+                    
+                    // Test text visibility
+                    let visibleText = 0;
+                    badges.forEach(badge => {
+                        const name = badge.querySelector('.badge-name');
+                        if (name && name.textContent.trim()) {
+                            visibleText++;
+                        }
+                    });
+                    
+                    updateConsole(`${visibleText}/${badges.length} badges have visible text`);
+                } else {
+                    updateStatus('❌ No badges found');
+                    forceTest();
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

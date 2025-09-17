@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Test - Jharkhand Explorer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .success { border-left: 4px solid #4CAF50; }
+        .error { border-left: 4px solid #f44336; }
+        .warning { border-left: 4px solid #FF9800; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Website Debug Test</h1>
+    
+    <div class="test-section success">
+        <h3>✅ Basic HTML Loading</h3>
+        <p>If you can see this page, the server is working correctly.</p>
+    </div>
+    
+    <div class="test-section" id="cssTest">
+        <h3>🎨 CSS Files Test</h3>
+        <p id="cssResult">Testing CSS file loading...</p>
+    </div>
+    
+    <div class="test-section" id="jsTest">
+        <h3>📜 JavaScript Files Test</h3>
+        <p id="jsResult">Testing JavaScript file loading...</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>🔗 Navigation Links</h3>
+        <p><a href="index.html" style="color: #2196F3; text-decoration: none;">→ Go to Main Website</a></p>
+        <p><a href="responsive-test.html" style="color: #4CAF50; text-decoration: none;">→ Go to Responsive Test</a></p>
+    </div>
+    
+    <div class="test-section" id="consoleTest">
+        <h3>🐛 Console Errors</h3>
+        <p>Check browser console (F12) for any error messages.</p>
+        <div id="errorList"></div>
+    </div>
+
+    <script>
+        // Test CSS loading
+        function testCSS() {
+            const cssFiles = [
+                'styles.css',
+                'loading.css', 
+                'components.css',
+                'responsive.css',
+                'auth-styles.css',
+                'map-simple.css'
+            ];
+            
+            let results = [];
+            cssFiles.forEach(file => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = file;
+                link.onload = () => {
+                    results.push(`✅ ${file} - OK`);
+                    updateResults();
+                };
+                link.onerror = () => {
+                    results.push(`❌ ${file} - Failed`);
+                    updateResults();
+                };
+                document.head.appendChild(link);
+            });
+            
+            function updateResults() {
+                if (results.length === cssFiles.length) {
+                    document.getElementById('cssResult').innerHTML = results.join('<br>');
+                    const cssSection = document.getElementById('cssTest');
+                    cssSection.className = results.some(r => r.includes('❌')) ? 'test-section error' : 'test-section success';
+                }
+            }
+        }
+        
+        // Test JavaScript loading
+        function testJS() {
+            const jsFiles = [
+                'api.js',
+                'auth.js', 
+                'language.js',
+                'main-integrated.js',
+                'loading.js',
+                'interactive-map.js',
+                'rewards.js'
+            ];
+            
+            let results = [];
+            jsFiles.forEach(file => {
+                const script = document.createElement('script');
+                script.src = file;
+                script.onload = () => {
+                    results.push(`✅ ${file} - OK`);
+                    updateResults();
+                };
+                script.onerror = () => {
+                    results.push(`❌ ${file} - Failed`);
+                    updateResults();
+                };
+                document.head.appendChild(script);
+            });
+            
+            function updateResults() {
+                if (results.length === jsFiles.length) {
+                    document.getElementById('jsResult').innerHTML = results.join('<br>');
+                    const jsSection = document.getElementById('jsTest');
+                    jsSection.className = results.some(r => r.includes('❌')) ? 'test-section error' : 'test-section success';
+                }
+            }
+        }
+        
+        // Capture console errors
+        const originalError = console.error;
+        const errors = [];
+        console.error = function(...args) {
+            errors.push(args.join(' '));
+            originalError.apply(console, args);
+            updateErrorDisplay();
+        };
+        
+        function updateErrorDisplay() {
+            const errorDiv = document.getElementById('errorList');
+            if (errors.length > 0) {
+                errorDiv.innerHTML = '<strong>Errors found:</strong><br>' + 
+                    errors.map(error => `❌ ${error}`).join('<br>');
+                document.getElementById('consoleTest').className = 'test-section error';
+            } else {
+                errorDiv.innerHTML = '✅ No console errors detected';
+                document.getElementById('consoleTest').className = 'test-section success';
+            }
+        }
+        
+        // Run tests
+        testCSS();
+        testJS();
+        
+        // Initial error display
+        setTimeout(updateErrorDisplay, 1000);
+        
+        console.log('🔍 Debug test page loaded successfully');
+    </script>
+</body>
+</html>

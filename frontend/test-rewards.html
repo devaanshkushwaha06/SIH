@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Rewards System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f4c3a, #2d8659);
+            min-height: 100vh;
+            padding: 2rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Badge System Test</h1>
+        
+        <section class="rewards-section">
+            <div class="container">
+                <div class="rewards-dashboard">
+                    <div class="rewards-summary">
+                        <div class="reward-stat">
+                            <i class="fas fa-coins"></i>
+                            <div>
+                                <h3 id="ecoPoints">0</h3>
+                                <p>Eco Points</p>
+                            </div>
+                        </div>
+                        <div class="reward-stat">
+                            <i class="fas fa-medal"></i>
+                            <div>
+                                <h3 id="badgesEarned">2</h3>
+                                <p>Badges Earned</p>
+                            </div>
+                        </div>
+                        <div class="reward-stat">
+                            <i class="fas fa-tree"></i>
+                            <div>
+                                <h3 id="carbonSaved">0</h3>
+                                <p>kg CO₂ Saved</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="badges-showcase" id="badgesShowcase">
+                        <div class="badges-header">
+                            <h4>Available Badges</h4>
+                            <div class="badge-filters">
+                                <button class="filter-btn active" data-category="all">
+                                    <i class="fas fa-th"></i> All
+                                </button>
+                                <button class="filter-btn" data-category="eco">
+                                    <i class="fas fa-leaf"></i> Eco
+                                </button>
+                                <button class="filter-btn" data-category="heritage">
+                                    <i class="fas fa-monument"></i> Heritage
+                                </button>
+                                <button class="filter-btn" data-category="adventure">
+                                    <i class="fas fa-mountain"></i> Adventure
+                                </button>
+                                <button class="filter-btn" data-category="community">
+                                    <i class="fas fa-users"></i> Community
+                                </button>
+                                <button class="filter-btn" data-category="special">
+                                    <i class="fas fa-star"></i> Special
+                                </button>
+                            </div>
+                        </div>
+                        <div class="badges-grid">
+                            <!-- Badges will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="rewards.js"></script>
+</body>
+</html>
