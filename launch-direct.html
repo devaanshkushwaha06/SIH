@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launch Jharkhand Explorer</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .launcher {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .launch-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .launch-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .launch-btn.primary {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .launch-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        .launch-btn.secondary {
+            background: #f8f9fa;
+            color: #495057;
+            border: 2px solid #e9ecef;
+        }
+        
+        .launch-btn.secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-1px);
+        }
+        
+        .info {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .info h3 {
+            margin: 0 0 10px 0;
+            color: #1976d2;
+            font-size: 16px;
+        }
+        
+        .info p {
+            margin: 5px 0;
+            color: #424242;
+            font-size: 14px;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .status.online {
+            background: #e8f5e8;
+            color: #4CAF50;
+        }
+        
+        .status.offline {
+            background: #fff3e0;
+            color: #ff9800;
+        }
+    </style>
+</head>
+<body>
+    <div class="launcher">
+        <div class="logo">🌿</div>
+        <h1>Jharkhand Eco-Culture Explorer</h1>
+        <p class="subtitle">Smart Digital Platform for Eco & Cultural Tourism</p>
+        
+        <div class="launch-options">
+            <a href="frontend/index.html" class="launch-btn primary">
+                🚀 Launch Application
+            </a>
+            <a href="frontend/index.html" class="launch-btn secondary" onclick="launchWithServer()">
+                🌐 Launch with Backend Server
+            </a>
+        </div>
+        
+        <div class="info">
+            <h3>📋 Launch Options</h3>
+            <p><strong>🚀 Launch Application:</strong> Opens the app directly in your browser (works offline)</p>
+            <p><strong>🌐 Launch with Backend Server:</strong> Requires backend server running on port 8000</p>
+            <p><strong>📱 Features:</strong> Interactive map, trip planning, user authentication, rewards system</p>
+            <p><strong>🔧 Backend Status:</strong> <span id="backendStatus" class="status offline">Offline Mode</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Check backend status
+        async function checkBackendStatus() {
+            try {
+                const response = await fetch('http://localhost:8000/health', {
+                    method: 'GET',
+                    mode: 'no-cors'
+                });
+                document.getElementById('backendStatus').textContent = 'Online';
+                document.getElementById('backendStatus').className = 'status online';
+            } catch (error) {
+                document.getElementById('backendStatus').textContent = 'Offline';
+                document.getElementById('backendStatus').className = 'status offline';
+            }
+        }
+
+        // Launch with server
+        function launchWithServer() {
+            event.preventDefault();
+            alert('Please ensure the backend server is running on http://localhost:8000\n\nTo start the server:\n1. Open terminal/command prompt\n2. Navigate to the project folder\n3. Run: cd backend && python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload\n4. Then click "Launch Application"');
+        }
+
+        // Check backend status on load
+        checkBackendStatus();
+        
+        // Check every 5 seconds
+        setInterval(checkBackendStatus, 5000);
+    </script>
+</body>
+</html>
